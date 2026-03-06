@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S-n-J - Create & Sell Website Templates</title>
+  
+  <style>
+    /* Blue-White Gradient Theme */
+    :root {
+      --primary-gradient: linear-gradient(135deg, #0056b3 0%, #4a90e2 50%, #d1e7f7 100%);
+      --secondary-gradient: linear-gradient(135deg, #e3f2fd 0%, #87ceeb 50%, #0056b3 100%);
+      --tertiary-gradient: linear-gradient(90deg, #0056b3 0%, #87ceeb 100%);
+      --light-gradient: linear-gradient(135deg, #e8f4f8 0%, #d1e7f7 100%);
+      --dark-gradient: linear-gradient(135deg, #003d82 0%, #0056b3 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #e0e0e0;
+      background: #0a0a0a;
+      min-height: 100vh;
+    }
+
+    /* Navigation Bar */
+    nav {
+      background: #0a0a0a;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 212, 255, 0.1);
+    }
+
+    nav .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      background: linear-gradient(45deg, #00d4ff, #0056b3, #ff00ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+      cursor: pointer;
+      filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.5));
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: white;
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(10px, 10px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(7px, -6px);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      transition: opacity 0.3s;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    nav a:hover {
+      opacity: 0.8;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a3e 50%, #0a1e2e 100%);
+      padding: 6rem 2rem;
+      text-align: center;
+      color: white;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      animation: slideDown 0.8s ease-out;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+      animation: fadeIn 0.8s ease-out 0.3s backwards;
+    }
+
+    .hero .btn-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 1rem 2rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+      color: #0a0a0a;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #00d4ff;
+      border: 2px solid #00d4ff;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0, 212, 255, 0.1);
+      transform: translateY(-3px);
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 2rem;
+    }
+
+    section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      text-align: center;
+      color: #00d4ff;
+    }
+
+    /* Template Cards */
+    .templates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      padding: 2rem 0;
+    }
+
+    .template-card {
+      background: #1a1a2e;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 10px rgba(0, 212, 255, 0.1);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+    }
+
+    .template-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+    }
+
+    .template-card-image {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #004d6d 0%, #007a99 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .template-card:hover .template-card-image {
+      transform: scale(1.05);
+    }
+
+    .template-card-content {
+      padding: 1.5rem;
+    }
+
+    .template-card h3 {
+      color: #00d4ff;
+      margin-bottom: 0.5rem;
+    }
+
+    .template-card p {
+      color: #b0b0b0;
+      margin-bottom: 1rem;
+    }
+
+    .template-card .price {
+      font-size: 1.5rem;
+      color: #00d4ff;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+
+    .template-card .btn {
+      width: 100%;
+    }
+
+    /* Create Template Section */
+    .create-template-section {
+      background: #0f1419;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #00d4ff;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.75rem;
+      background: #1a1a2e;
+      color: #e0e0e0;
+      border: 2px solid #00d4ff;
+      border-radius: 5px;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:ff00s {
+      outline: none;
+      border-color: #0056b3;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Features Section */
+    .features {
+      background: #0a0a0a;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      padding: 2rem 0;
+    }
+
+    .feature {
+      text-align: center;
+      padding: 2rem;
+      border-radius: 10px;
+      background: #1a1a2e;
+      transition: transform 0.3s;
+    }
+
+    .feature:hover {
+      transform: scale(1.05);
+    }
+
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: #00d4ff;
+    }
+
+    .feature h3 {
+      color: #00d4ff;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature p {
+      color: #b0b0b0;
+    }
+
+    /* Hidden Sections */
+    section.hidden {
+      display: none;
+    }
+
+    /* Browse Templates Section */
+    .browse-section {
+      background: #0a0a0a;
+    }
+
+    /* Animations */
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark-gradient);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+
+    footer p {
+      margin-bottom: 0.5rem;
+    }
+
+    footer a {
+      color: #00d4ff;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal-content {
+      background: white;
+      margin: 5% auto;
+      padding: 2rem;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 600px;
+      box-shadow: 0 5px 30px rgba(0, 86, 179, 0.3);
+    }
+
+    .close-btn {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      color: #0056b3;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        gap: 1rem;
+        font-size: 0.9rem;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--primary-gradient);
+        padding: 1rem 2rem;
+        display: none;
+      }
+
+      nav ul.active {
+        display: flex;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .hero .btn-group {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn {
+        width: 100%;
+        max-width: 300px;
+      }
+
+      section h2 {
+        font-size: 1.8rem;
+      }
+
+      .templates-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+    }
+
+    /* Utility Classes */
+    .text-center {
+      text-align: center;
+    }
+
+    .mt-3 {
+      margin-top: 2rem;
+    }
+
+    .mb-3 {
+      margin-bottom: 2rem;
+    }
+
+    .gradient-text {
+      background: var(--tertiary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="container">
+      <div class="logo">S-n-J</div>
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <ul id="nav-menu">
+        <li><a onclick="showSection('home')">Home</a></li>
+        <li><a onclick="showSection('browse')">Browse Templates</a></li>
+        <li><a onclick="showSection('create')">Create Template</a></li>
+        <li><a onclick="showSection('features')">Features</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <h1>Welcome to S-n-J</h1>
+    <p>Create stunning website templates and sell them to thousands of customers worldwide</p>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="showSection('browse')">Browse Templates</button>
+      <button class="btn btn-secondary" onclick="showSection('create')">Create Your Template</button>
+    </div>
+    
+    <!-- Hero Stats -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 4rem; width: 100%; max-width: 1000px;">
+      <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 10px; backdrop-filter: blur(10px);">
+        <div style="font-size: 2.5rem; font-weight: bold;">50K+</div>
+        <div>Happy Customers</div>
+      </div>
+      <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 10px; backdrop-filter: blur(10px);">
+        <div style="font-size: 2.5rem; font-weight: bold;">1000+</div>
+        <div>Templates Available</div>
+      </div>
+      <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 10px; backdrop-filter: blur(10px);">
+        <div style="font-size: 2.5rem; font-weight: bold;">$2M+</div>
+        <div>Total Revenue</div>
+      </div>
+      <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 10px; backdrop-filter: blur(10px);">
+        <div style="font-size: 2.5rem; font-weight: bold;">24/7</div>
+        <div>Premium Support</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Browse Templates Section -->
+  <section id="browse" class="browse-section hidden">
+    <div class="container">
+      <h2>Browse Our Templates</h2>
+      <div id="templates-count" style="text-align: center; margin-bottom: 2rem; color: #0056b3; font-weight: 500;"></div>
+      <div id="templates-container" class="templates-grid">
+        <!-- Templates will be loaded here dynamically -->
+      </div>
+      <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: var(--light-gradient); border-radius: 10px; border: 1px solid rgba(0, 86, 179, 0.2);">
+        <p style="color: #0056b3; font-weight: 600; margin: 0;">
+          <strong>Note:</strong> These prices are aside from the purchase of domain name and SSL certificates. Additional costs may apply for hosting and domain registration.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Create Template Section -->
+  <section id="create" class="create-template-section hidden">
+    <div class="container">
+      <h2>Create Your Website Template</h2>
+      <div style="text-align: center; margin-bottom: 2rem; padding: 1rem; background: rgba(0, 212, 255, 0.1); border-radius: 8px; border: 1px solid rgba(0, 212, 255, 0.3);">
+        <p style="color: #0056b3; margin: 0; font-size: 0.9rem;">
+          💾 <strong>Note:</strong> Templates are saved locally in your browser. Clearing browser data will remove them.
+        </p>
+      </div>
+      <div class="form-container">
+        <form id="template-form">
+          <div class="form-group">
+            <label for="template-name">Template Name</label>
+            <input type="text" id="template-name" name="template-name" placeholder="e.g., Modern Agency" required>
+          </div>
+
+          <div class="form-group">
+            <label for="template-description">Description</label>
+            <textarea id="template-description" name="template-description" placeholder="Describe your template..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="template-category">Category</label>
+            <select id="template-category" name="template-category" required>
+              <option value="">Select a category</option>
+              <option value="business">Business</option>
+              <option value="portfolio">Portfolio</option>
+              <option value="ecommerce">E-Commerce</option>
+              <option value="blog">Blog</option>
+              <option value="agency">Agency</option>
+              <option value="saas">SaaS</option>
+              <option value="personal">Personal</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="template-price">Price (₦ Naira)</label>
+            <input type="number" id="template-price" name="template-price" placeholder="e.g., 10000" min="1000" step="100" required>
+          </div>
+
+          <div class="form-group">
+            <label for="template-features">Key Features (comma-separated)</label>
+            <textarea id="template-features" name="template-features" placeholder="e.g., Responsive, SEO Optimized, Dark Mode" required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Create & List Template</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features hidden">
+    <div class="container">
+      <h2>Why Choose S-n-J?</h2>
+      <div class="features-grid">
+        <div class="feature">
+          <div class="feature-icon">🎨</div>
+          <h3>Easy Creation</h3>
+          <p>Create and customize stunning templates with our intuitive builder</p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">🌍</div>
+          <h3>Global Marketplace</h3>
+          <p>Sell your templates to customers around the world instantly</p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">💰</div>
+          <h3>High Earnings</h3>
+          <p>Keep 70% of every sale - earn passive income from your templates</p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">📊</div>
+          <h3>Analytics</h3>
+          <p>Track sales, views, and performance with detailed analytics dashboard</p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">🔒</div>
+          <h3>Secure</h3>
+          <p>Your templates and customer data are protected with enterprise-grade security</p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">⚡</div>
+          <h3>Fast Delivery</h3>
+          <p>Instant template delivery to customers after purchase</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 S-n-J. All rights reserved.</p>
+      <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Contact Us</a></p>
+    </div>
+  </footer>
+
+  <!-- Modal for viewing template details -->
+  <div id="template-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h2 id="modal-template-name"></h2>
+      <p id="modal-template-description"></p>
+      <p><strong>Category:</strong> <span id="modal-template-category"></span></p>
+      <p><strong>Price:</strong> ₦<span id="modal-template-price"></span></p>
+      <div id="modal-template-created" style="margin-top: 1rem; font-size: 0.9rem; color: #666;"></div>
+      <p><strong>Features:</strong></p>
+      <ul id="modal-template-features"></ul>
+      <button class="btn btn-primary" onclick="purchaseTemplate()">Contact on WhatsApp</button>
+      <button class="btn btn-secondary" onclick="closeModal()" style="margin-left: 0.5rem;">Close</button>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div id="success-modal" class="modal">
+    <div class="modal-content" style="text-align: center; max-width: 400px;">
+      <span class="close-btn" onclick="closeSuccessModal()">&times;</span>
+      <div style="font-size: 4rem; margin-bottom: 1rem;">🎉</div>
+      <h2 style="color: #28a745; margin-bottom: 1rem;">Success!</h2>
+      <p id="success-modal-message" style="margin-bottom: 2rem; color: #333;"></p>
+      <button class="btn btn-primary" onclick="closeSuccessModal()">Continue</button>
+    </div>
+  </div>
+
+  <script>
+    // Sample templates data
+    let templatesData = [
+      {
+        id: 1,
+        name: "Modern Agency",
+        description: "Professional agency template with smooth animations",
+        category: "agency",
+        price: 12000,
+        image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop",
+        features: ["Responsive Design", "Smooth Animations", "Contact Form", "SEO Optimized"]
+      },
+      {
+        id: 2,
+        name: "E-Commerce Pro",
+        description: "Complete e-commerce solution for online stores",
+        category: "ecommerce",
+        price: 25000,
+        image: "https://images.unsplash.com/photo-1579274455169-2dd3f81f938d?w=400&h=300&fit=crop",
+        features: ["Product Gallery", "Shopping Cart", "Payment Integration", "Inventory System"]
+      },
+      {
+        id: 3,
+        name: "Portfolio Showcase",
+        description: "Perfect for freelancers and creative professionals",
+        category: "portfolio",
+        price: 8000,
+        image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=300&fit=crop",
+        features: ["Project Gallery", "Client Testimonials", "Smooth Scrolling", "Dark Mode"]
+      },
+      {
+        id: 4,
+        name: "Blog Master",
+        description: "Feature-rich blogging platform template",
+        category: "blog",
+        price: 10000,
+        image: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=400&h=300&fit=crop",
+        features: ["Article Listings", "Search Functionality", "Comments System", "Social Share"]
+      },
+      {
+        id: 5,
+        name: "SaaS Starter",
+        description: "Ideal for software as a service applications",
+        category: "saas",
+        price: 35000,
+        image: "https://images.unsplash.com/photo-1512941691920-25bda36dc643?w=400&h=300&fit=crop",
+        features: ["Pricing Tables", "API Documentation", "Authentication UI", "Dashboard"]
+      },
+      {
+        id: 6,
+        name: "Personal Brand",
+        description: "Personal website for professionals and influencers",
+        category: "personal",
+        price: 6000,
+        image: "https://images.unsplash.com/photo-1507238691401-269dcfe00117?w=400&h=300&fit=crop",
+        features: ["About Section", "Service List", "Blog Integration", "Newsletter Signup"]
+      }
+    ];
+
+    // Toggle mobile menu
+    function toggleMenu() {
+      const hamburger = document.getElementById('hamburger');
+      const navMenu = document.getElementById('nav-menu');
+      hamburger.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    }
+
+    // Close menu when clicking on a link
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('hamburger').classList.remove('active');
+        document.getElementById('nav-menu').classList.remove('active');
+      });
+    });
+
+    // Initialize - Load templates on page load
+    window.addEventListener('load', function() {
+      // Load saved templates from localStorage
+      const savedTemplates = JSON.parse(localStorage.getItem('snj_templates') || '[]');
+      if (savedTemplates.length > 0) {
+        templatesData = [...templatesData, ...savedTemplates];
+      }
+      
+      loadTemplates();
+    });
+
+    // Show/Hide Sections
+    function showSection(sectionId) {
+      // Hide all sections
+      const allSections = document.querySelectorAll('section');
+      allSections.forEach(section => {
+        section.classList.add('hidden');
+      });
+
+      // Show selected section
+      const section = document.getElementById(sectionId);
+      if (section) {
+        section.classList.remove('hidden');
+      }
+
+      // Scroll to top
+      window.scrollTo(0, 0);
+    }
+
+    // Load and display templates
+    function loadTemplates() {
+      const container = document.getElementById('templates-container');
+      const countElement = document.getElementById('templates-count');
+      
+      // Count user-created templates
+      const savedTemplates = JSON.parse(localStorage.getItem('snj_templates') || '[]');
+      const totalTemplates = templatesData.length;
+      const userTemplates = savedTemplates.length;
+      
+      // Update count display
+      if (userTemplates > 0) {
+        countElement.textContent = `Showing ${totalTemplates} templates (${userTemplates} created by you)`;
+      } else {
+        countElement.textContent = `Showing ${totalTemplates} templates`;
+      }
+      
+      container.innerHTML = '';
+
+      templatesData.forEach(template => {
+        const isUserCreated = savedTemplates.some(t => t.id === template.id);
+        const card = document.createElement('div');
+        card.className = 'template-card';
+        card.innerHTML = `
+          <div class="template-card-image" style="background-image: url('${template.image}'); background-size: cover; background-position: center;">
+            ${isUserCreated ? '<div style="position: absolute; bottom: 10px; right: 10px; background: #28a745; color: white; padding: 0.5rem 1rem; border-radius: 5px; font-size: 0.8rem;">👤 Your Template</div>' : ''}
+          </div>
+          <div class="template-card-content">
+            <h3>${template.name}</h3>
+            <p>${template.description}</p>
+            <div class="price">₦${template.price.toLocaleString()}</div>
+            <button class="btn btn-primary" onclick="viewTemplateDetail(${template.id})">View Details</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // View template details
+    function viewTemplateDetail(templateId) {
+      const template = templatesData.find(t => t.id === templateId);
+      if (!template) return;
+
+      document.getElementById('modal-template-name').textContent = template.name;
+      document.getElementById('modal-template-description').textContent = template.description;
+      document.getElementById('modal-template-category').textContent = template.category.charAt(0).toUpperCase() + template.category.slice(1);
+      document.getElementById('modal-template-price').textContent = template.price.toLocaleString();
+
+      const featuresList = document.getElementById('modal-template-features');
+      featuresList.innerHTML = '';
+      template.features.forEach(feature => {
+        const li = document.createElement('li');
+        li.textContent = feature;
+        featuresList.appendChild(li);
+      });
+
+      // Show creation date for user-created templates
+      const createdElement = document.getElementById('modal-template-created');
+      if (template.createdAt) {
+        const createdDate = new Date(template.createdAt).toLocaleDateString();
+        createdElement.textContent = `Created on: ${createdDate}`;
+      } else {
+        createdElement.textContent = '';
+      }
+
+      document.getElementById('template-modal').style.display = 'block';
+    }
+
+    // Close modal
+    function closeModal() {
+      document.getElementById('template-modal').style.display = 'none';
+    }
+
+    // Purchase template - Direct WhatsApp link
+    function purchaseTemplate() {
+      const templateName = document.getElementById('modal-template-name').textContent;
+      const templateDescription = document.getElementById('modal-template-description').textContent;
+      const templateCategory = document.getElementById('modal-template-category').textContent;
+      const templatePrice = document.getElementById('modal-template-price').textContent;
+
+      // Get features list
+      const featuresList = document.getElementById('modal-template-features');
+      const features = Array.from(featuresList.children).map(li => li.textContent).join(', ');
+
+      const message = `Hello! I'm interested in purchasing a website template.
+
+📋 Template Details:
+• Name: ${templateName}
+• Category: ${templateCategory}
+• Description: ${templateDescription}
+• Price: ₦${templatePrice}
+• Key Features: ${features}
+
+Please provide more information about the purchase process and next steps. Thank you!`;
+
+      const whatsappNumber = '2349014096211';
+      const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappLink, '_blank');
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      const templateModal = document.getElementById('template-modal');
+      const successModal = document.getElementById('success-modal');
+
+      if (event.target === templateModal) {
+        templateModal.style.display = 'none';
+      }
+
+      if (event.target === successModal) {
+        successModal.style.display = 'none';
+      }
+    };
+
+    // Handle template form submission
+    document.getElementById('template-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const template = {
+        id: Date.now(), // Use timestamp for unique ID
+        name: document.getElementById('template-name').value,
+        description: document.getElementById('template-description').value,
+        category: document.getElementById('template-category').value,
+        price: parseFloat(document.getElementById('template-price').value),
+        features: document.getElementById('template-features').value.split(',').map(f => f.trim()),
+        createdAt: new Date().toISOString()
+      };
+
+      // Load existing templates from localStorage
+      let savedTemplates = JSON.parse(localStorage.getItem('snj_templates') || '[]');
+      
+      // Add new template
+      savedTemplates.push(template);
+      
+      // Save back to localStorage
+      localStorage.setItem('snj_templates', JSON.stringify(savedTemplates));
+
+      // Update templatesData array
+      templatesData = [...templatesData, ...savedTemplates];
+
+      // Show success modal
+      showSuccessModal('Template created successfully! It\'s now saved and available in the marketplace.');
+
+      // Reset form
+      this.reset();
+
+      // Reload templates in browse section
+      loadTemplates();
+    });
+
+    // Success modal functions
+    function showSuccessModal(message) {
+      document.getElementById('success-modal-message').textContent = message;
+      document.getElementById('success-modal').style.display = 'block';
+    }
+
+    function closeSuccessModal() {
+      document.getElementById('success-modal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
